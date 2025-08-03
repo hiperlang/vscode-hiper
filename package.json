@@ -1,0 +1,41 @@
+{
+  "name": "vscode-hiper",
+  "displayName": "Hiper",
+  "description": "Hiper language support for Visual Studio Code",
+  "publisher": "hiperlang",
+  "license": "MIT",
+  "version": "0.1.0",
+  "icon": "images/hiper-icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hiperlang/vscode-hiper"
+  },
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "hiper",
+        "aliases": [
+          "Hiper",
+          "hiper"
+        ],
+        "extensions": [
+          ".hi"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "hiper",
+        "scopeName": "source.hiper",
+        "path": "./syntaxes/hiper.tmLanguage.json"
+      }
+    ]
+  }
+}

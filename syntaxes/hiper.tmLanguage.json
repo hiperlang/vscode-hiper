@@ -1,0 +1,171 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "hiper",
+  "scopeName": "source.hiper",
+  "fileTypes": [
+    "hi"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#variables"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.hiper",
+          "begin": "--",
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#commentContents"
+            }
+          ]
+        }
+      ]
+    },
+    "commentContents": {
+      "patterns": [
+        {
+          "match": "\\b(TODO|FIX|FIXME|NOTE)\\b:?",
+          "name": "keyword.todo.hiper"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.hiper",
+          "match": "\\b(if|else|for|while|ret)\\b"
+        },
+        {
+          "name": "storage.type.hiper",
+          "match": "\\b(fn|const|var)\\b"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.other.property.hiper",
+          "match": "\\.(\\w+)"
+        },
+        {
+          "name": "variable.other.constant.dollar.hiper",
+          "match": "\\$[a-zA-Z_0-9\\-@:.\\/]+(?:(\\[)([^\\]]*)(\\]))?",
+          "captures": {
+            "2": {
+              "name": "string.other.literal.hiper"
+            }
+          }
+        },
+        {
+          "name": "meta.variable.hiper",
+          "patterns": [
+            {
+              "match": "\\b[_a-zA-Z][_a-zA-Z0-9\\-]*\\b",
+              "name": "variable.hiper"
+            }
+          ]
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.hiper",
+          "begin": "\"",
+          "end": "\""
+        },
+        {
+          "name": "string.quoted.other.hiper",
+          "begin": "<>",
+          "end": "</>"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.decimal.hiper",
+          "match": "\\b[0-9][0-9_]*\\b"
+        },
+        {
+          "name": "constant.numeric.float.hiper",
+          "match": "\\b[0-9][0-9_]*(\\.[0-9][0-9_]*)?([eE][+-]?[0-9_]+)?\\b"
+        },
+        {
+          "name": "constant.numeric.hexadecimal.hiper",
+          "match": "\\b0x[a-fA-F0-9_]+\\b"
+        },
+        {
+          "name": "constant.numeric.hexfloat.hiper",
+          "match": "\\b0x[0-9a-fA-F][0-9a-fA-F_]*(\\.[0-9a-fA-F][0-9a-fA-F_]*)?([pP][+-]?[0-9a-fA-F_]+)?\\b"
+        },
+        {
+          "name": "constant.numeric.octal.hiper",
+          "match": "\\b0o[0-7_]+\\b"
+        },
+        {
+          "name": "constant.numeric.binary.hiper",
+          "match": "\\b0b[01_]+\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.hiper",
+          "match": "(\\b(and|or)\\b)|(==|!=|<=|>=|<|>)"
+        },
+        {
+          "name": "keyword.operator.arithmetic.hiper",
+          "match": "(-|\\+|\\*|/)=?"
+        },
+        {
+          "name": "keyword.operator.assignment.hiper",
+          "match": "="
+        },
+        {
+          "name": "punctuation.separator.type.annotation.hiper",
+          "match": ":"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.accessor.hiper",
+          "match": "\\."
+        },
+        {
+          "name": "punctuation.comma.hiper",
+          "match": ","
+        },
+        {
+          "name": "punctuation.terminator.hiper",
+          "match": ";"
+        }
+      ]
+    }
+  }
+}
